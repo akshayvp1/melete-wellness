@@ -387,20 +387,6 @@ const AddCounsellor: React.FC = () => {
         imageUrl = await uploadImageToCloudinary(formData.image);
       }
 
-      // Convert experience string to number
-      let experienceNumber = 0;
-      if (formData.experience) {
-        const expStr = String(formData.experience);
-        if (expStr.includes('+')) {
-          experienceNumber = parseInt(expStr);
-        } else if (expStr.includes('-')) {
-          const parts = expStr.split('-');
-          experienceNumber = parseInt(parts[0]);
-        } else {
-          experienceNumber = parseInt(expStr);
-        }
-      }
-
       const counsellorData = {
         ...formData,
         name: formData.name.trim(),
@@ -409,7 +395,6 @@ const AddCounsellor: React.FC = () => {
         location: formData.location.trim(),
         bio: formData.bio.trim(),
         specialization: formData.specialization.trim(),
-        experience: experienceNumber,
         imageUrl,
         image: undefined,
       };
@@ -765,11 +750,11 @@ const AddCounsellor: React.FC = () => {
                 }`}
               >
                 <option value="">Select experience</option>
-                <option value="0-1">0-1</option>
-                <option value="2-5">1+</option>
-                <option value="6-10">2+</option>
-                <option value="11-15">3+</option>
-                <option value="15+">4+</option>
+                <option value="0-1">1</option>
+                <option value="2-5">2</option>
+                <option value="6-10">3</option>
+                <option value="11-15">4</option>
+                <option value="15+">5</option>
               </select>
               {errors.experience && (
                 <p className="text-red-700 text-sm mt-2">{errors.experience}</p>
