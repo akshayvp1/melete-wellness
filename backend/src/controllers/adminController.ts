@@ -24,7 +24,7 @@ class adminController implements IAdminController {
 
   addCounsellor = async (req: Request, res: Response): Promise<void> => {
     try {
-      console.log("daaaa");
+      console.log("daaaa   ❤️❤️❤️❤️❤️❤️");
 
       const currentId = req.user?.id;
       if (!currentId) {
