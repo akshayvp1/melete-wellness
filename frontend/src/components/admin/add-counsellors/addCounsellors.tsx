@@ -38,7 +38,7 @@ interface Errors {
   email?: string;
   phone?: string;
   qualification?: string;
-  experience?: number;
+  experience?: string;
   location?: string;
   bio?: string;
   specialization?: string;
@@ -136,10 +136,20 @@ const AddCounsellor: React.FC = () => {
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    
+    // Convert experience to number
+    if (name === "experience") {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value === "" ? 0 : parseInt(value, 10),
+      }));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
+    
     setErrors((prev) => ({
       ...prev,
       [name]: undefined,
@@ -298,8 +308,8 @@ const AddCounsellor: React.FC = () => {
       newErrors.qualification = "Qualification must be 200 characters or less.";
     }
 
-    if (!formData.experience) {
-      newErrors.experience;
+    if (!formData.experience || formData.experience === 0) {
+      newErrors.experience = "Experience is required.";
     }
 
     if (!formData.location.trim()) {
@@ -750,11 +760,11 @@ const AddCounsellor: React.FC = () => {
                 }`}
               >
                 <option value="">Select experience</option>
-                <option value="0-1">0-1</option>
-                <option value="2-5">1+</option>
-                <option value="6-10">2+</option>
-                <option value="11-15">3+</option>
-                <option value="15+">4+</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
               </select>
               {errors.experience && (
                 <p className="text-red-700 text-sm mt-2">{errors.experience}</p>
