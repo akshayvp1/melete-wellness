@@ -9,6 +9,7 @@ import SpecialtiesSection from '@/components/user/about/SpecialtiesSection';
 import HelpSection from '@/components/user/about/HelpSection';
 import AppDownloadSection from '@/components/user/about/AppDownloadSection';
 import StartupLogosSection from '@/components/user/certificate/startup';
+import OurTeam from '@/components/user/about/OurTeam';
 export default function AboutClient() {
   return (
     <main className="min-h-screen bg-white pt-7">
@@ -18,6 +19,7 @@ export default function AboutClient() {
       <SpecialtiesSection />
       <HelpSection />
       <AppDownloadSection />
+      <OurTeam/>
       <StartupLogosSection />
     </main>
   );

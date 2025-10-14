@@ -1,5 +1,4 @@
-import express from 'express'
-const counsellorRouter = express.Router()
+import express from "express";
+const counsellorRouter = express.Router();
 
-
-export default counsellorRouter
+export default counsellorRouter;

@@ -1,6 +1,5 @@
-import {Schema, model } from 'mongoose';
-import { ICounsellor } from '../interfaces/ICounsellor';
-
+import { Schema, model } from "mongoose";
+import { ICounsellor } from "../interfaces/ICounsellor";
 
 // Define the schema
 const counsellorSchema = new Schema<ICounsellor>({
@@ -9,7 +8,7 @@ const counsellorSchema = new Schema<ICounsellor>({
   expertise: { type: [String], default: [] },
   languages: { type: [String], default: [] },
   counsellingTypes: { type: [String], default: [] },
-  experience: { type: Number, required: true},
+  experience: { type: Number, required: true },
   location: { type: String, required: true, trim: true },
   imageUrl: { type: String },
   bio: { type: String, trim: true },
@@ -18,9 +17,9 @@ const counsellorSchema = new Schema<ICounsellor>({
   specialization: { type: String, required: false, trim: true },
   isVerified: { type: Boolean, default: true },
   isBlocked: { type: Boolean, default: false },
-  createdAt: { type: Date, default: Date.now }
+  createdAt: { type: Date, default: Date.now },
 });
 
 // Export the model
-const Counsellor = model<ICounsellor>('Counsellor', counsellorSchema);
+const Counsellor = model<ICounsellor>("Counsellor", counsellorSchema);
 export default Counsellor;

@@ -1,7 +1,6 @@
 // models/Expertise.ts
-import mongoose, { Schema,Model } from 'mongoose';
-import { IExpertise } from '../interfaces/IExpertise';
-
+import mongoose, { Schema, Model } from "mongoose";
+import { IExpertise } from "../interfaces/IExpertise";
 
 const ExpertiseSchema: Schema<IExpertise> = new Schema<IExpertise>({
   name: {
@@ -15,7 +14,7 @@ const ExpertiseSchema: Schema<IExpertise> = new Schema<IExpertise>({
     required: true,
     trim: true,
   },
-    isActive: {
+  isActive: {
     type: Boolean,
     default: true,
   },
@@ -29,12 +28,12 @@ const ExpertiseSchema: Schema<IExpertise> = new Schema<IExpertise>({
   },
 });
 
-// Pre-save middleware for updating updatedAt timestamp
-ExpertiseSchema.pre<IExpertise>('save', function (next) {
+ExpertiseSchema.pre<IExpertise>("save", function (next) {
   this.updatedAt = new Date();
   next();
 });
 
-const Expertise: Model<IExpertise> = mongoose.models.Expertise || mongoose.model<IExpertise>('Expertise', ExpertiseSchema);
+const Expertise: Model<IExpertise> =
+  mongoose.models.Expertise || mongoose.model<IExpertise>("Expertise", ExpertiseSchema);
 
 export default Expertise;

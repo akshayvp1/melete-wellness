@@ -25,7 +25,7 @@ interface ICounsellorData {
 
 interface IAdminAuthService {
   signIn(email: string, password: string): Promise<SignInResult>;
-  addCounsellor(currentId: string, counsellorData: ICounsellorData): Promise<ICounsellor>;
+  // addCounsellor(currentId: string, counsellorData: ICounsellorData): Promise<ICounsellor>;
 }
 
 export { IAdminAuthService, SignInResult, ICounsellorData };

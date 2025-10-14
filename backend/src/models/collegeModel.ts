@@ -1,5 +1,5 @@
-import { Schema, model } from 'mongoose';
-import { ICollege } from '../interfaces/ICollege';
+import { Schema, model } from "mongoose";
+import { ICollege } from "../interfaces/ICollege";
 
 const ONE_YEAR_IN_MS = 365 * 24 * 60 * 60 * 1000;
 
@@ -7,19 +7,19 @@ const collegeSchema = new Schema<ICollege>({
   collegeName: {
     type: String,
     trim: true,
-    required: [true, 'College name is required'],
+    required: [true, "College name is required"],
   },
   mobile: {
     type: String,
     trim: true,
-    required: [true, 'Mobile number is required'],
+    required: [true, "Mobile number is required"],
   },
   email: {
     type: String,
     unique: true,
     lowercase: true,
     trim: true,
-    required: [true, 'Email is required'],
+    required: [true, "Email is required"],
   },
   isActive: {
     type: Boolean,
@@ -35,7 +35,6 @@ const collegeSchema = new Schema<ICollege>({
   },
 });
 
-// Add index for expiration (TTL)
 collegeSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
-export const College = model<ICollege>('College', collegeSchema);
+export const College = model<ICollege>("College", collegeSchema);

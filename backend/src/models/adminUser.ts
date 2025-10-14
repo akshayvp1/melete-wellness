@@ -1,5 +1,5 @@
-import { Schema,model} from 'mongoose';
-import { IAdminUser } from '../interfaces/IAdminUser';
+import { Schema, model } from "mongoose";
+import { IAdminUser } from "../interfaces/IAdminUser";
 
 const ONE_YEAR_IN_MS = 365 * 24 * 60 * 60 * 1000;
 
@@ -24,13 +24,13 @@ const adminUserSchema = new Schema<IAdminUser>({
     type: Number,
     min: 0,
   },
-  college:{
-    type:String,
+  college: {
+    type: String,
     required: true,
   },
   role: {
     type: String,
-    default: 'user',
+    default: "user",
   },
   isActive: {
     type: Boolean,
@@ -46,4 +46,4 @@ const adminUserSchema = new Schema<IAdminUser>({
     index: { expires: 0 }, // expire exactly at this date
   },
 });
-export const AdminUser = model<IAdminUser>('AdminUser', adminUserSchema);
+export const AdminUser = model<IAdminUser>("AdminUser", adminUserSchema);

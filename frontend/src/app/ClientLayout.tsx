@@ -9,7 +9,7 @@ import ReduxProvider from '@/store/Provider';
 
 const ClientLayout = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
-  const hideLayout = ['/terms-and-condition', '/user', '/privacy', '/admin', '/terms-and-conditions'];
+  const hideLayout = ['/terms-and-condition', '/user', '/privacy', '/admin', '/terms-and-conditions','/counselor'];
   const isLayoutHidden = hideLayout.some((path) => pathname.startsWith(path));
 
   return (

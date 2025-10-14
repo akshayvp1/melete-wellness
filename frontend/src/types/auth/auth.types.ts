@@ -1,7 +1,7 @@
 export enum UserRole {
-    INVESTOR = "admin",
-    ADMIN = "counsellor",
-    ENTREPRENEUR = "user",
+    Admin = "admin",
+    Counsellor = "counsellor",
+    User = "user",
 }
 
 export interface IUser {

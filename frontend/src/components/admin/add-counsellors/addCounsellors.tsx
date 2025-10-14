@@ -387,6 +387,20 @@ const AddCounsellor: React.FC = () => {
         imageUrl = await uploadImageToCloudinary(formData.image);
       }
 
+      // Convert experience string to number
+      let experienceNumber = 0;
+      if (formData.experience) {
+        const expStr = String(formData.experience);
+        if (expStr.includes('+')) {
+          experienceNumber = parseInt(expStr);
+        } else if (expStr.includes('-')) {
+          const parts = expStr.split('-');
+          experienceNumber = parseInt(parts[0]);
+        } else {
+          experienceNumber = parseInt(expStr);
+        }
+      }
+
       const counsellorData = {
         ...formData,
         name: formData.name.trim(),
@@ -395,6 +409,7 @@ const AddCounsellor: React.FC = () => {
         location: formData.location.trim(),
         bio: formData.bio.trim(),
         specialization: formData.specialization.trim(),
+        experience: experienceNumber,
         imageUrl,
         image: undefined,
       };
