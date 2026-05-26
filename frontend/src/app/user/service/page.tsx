@@ -141,7 +141,7 @@ const MeleteServicesPage: React.FC = () => {
         }}
       />
       
-      <div className="min-h-screen bg-gradient-to-b from-[#F9F9F9] to-white font-sans overflow-x-hidden text-gray-900">
+      <div className="min-h-screen font-sans overflow-x-hidden text-gray-900" style={{ backgroundColor: '#D5EDE5' }}>
         <main className="pt-10 m-0 l-0 pr-0">
           <ServiceClient />
         </main>

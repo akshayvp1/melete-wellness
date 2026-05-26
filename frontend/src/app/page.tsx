@@ -84,8 +84,13 @@
 
 
 // src/app/page.tsx
+
+
+
+
 import type { Metadata } from 'next';
 import ClientHomeContent from '@/components/ClientHomeContent';
+
 
 export const metadata: Metadata = {
   title: 'Melete Wellness | Your Mental Health Support Partner',

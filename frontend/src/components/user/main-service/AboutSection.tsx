@@ -28,7 +28,7 @@ const AboutSection: React.FC = () => {
   ];
 
   return (
-    <div className="bg-gray-50 py-16">
+    <div className="py-16" style={{ backgroundColor: '#D5EDE5' }}>
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>

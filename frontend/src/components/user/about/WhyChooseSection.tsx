@@ -38,7 +38,7 @@ const WhyChooseSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-white" aria-labelledby="why-melete-heading">
+    <section className="py-20" style={{ backgroundColor: '#D5EDE5' }} aria-labelledby="why-melete-heading">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 id="why-melete-heading" className="text-4xl lg:text-5xl font-light mb-6 text-gray-900">

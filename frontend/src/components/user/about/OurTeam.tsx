@@ -34,8 +34,8 @@ const TeamSection: React.FC = () => {
 
   const leaders: TeamMember[] = [
     {
-      name: 'PRANAV NARAYANAN K',
-      role: 'Co-Founder & CEO',
+      name: 'PRANAV NARAYANAN',
+      role: 'Founder & CEO',
       description: 'Drives company vision and strategy, manages operations, ensures financial growth, and represents the company to investors and partners.',
       image: 'https://res.cloudinary.com/dedrcfbxf/image/upload/v1759225752/pranav-pitch-profile-removebg-preview_eq60oj.png',
       socials: {
@@ -91,8 +91,8 @@ const TeamSection: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
+<div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: '#D5EDE5' }}>
+        <div className="max-w-7xl mx-auto">
         {/* Leadership Section */}
         <div className="mb-20">
           {/* Header */}
@@ -200,44 +200,7 @@ const TeamSection: React.FC = () => {
         </div>
 
         {/* Clinical Advisors Section */}
-        <div className="mt-24">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-light mb-4">
-              Meet Our Certified <span className="font-normal" style={{ color: '#015F4A' }}>Clinical Advisors</span>
-            </h2>
-          </div>
-
-          {/* Advisors Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto">
-            {advisors.map((advisor) => (
-              <div key={advisor.name} className="flex flex-col items-center">
-                {/* Profile Image */}
-                <div className="relative overflow-hidden rounded-full w-56 h-56 mb-6 shadow-lg">
-                  <img
-                    src={advisor.image}
-                    alt={advisor.name}
-                    className="w-full h-full object-cover"
-                    style={{ backgroundColor: '#015F4A' }}
-                  />
-                </div>
-
-                {/* Name and Details */}
-                <div className="text-center">
-                  <h3 className="text-xl font-bold mb-2">
-                    {advisor.name}
-                  </h3>
-                  <p className="text-gray-600 text-sm mb-1">
-                    {advisor.qualifications}
-                  </p>
-                  <p className="text-gray-700 font-medium">
-                    {advisor.experience}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        
       </div>
     </div>
   );

@@ -32,7 +32,7 @@ const ApproachSection: React.FC = () => {
   ];
 
   return (
-    <section ref={approachRef} className="py-16 lg:py-24 bg-gradient-to-br from-slate-50 to-gray-50">
+    <section ref={approachRef} className="py-16 lg:py-24" style={{ backgroundColor: '#D5EDE5' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`text-center mb-16 transform transition-all duration-1000 ${
           isApproachVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'

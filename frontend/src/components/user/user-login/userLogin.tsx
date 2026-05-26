@@ -665,7 +665,7 @@ import { GoogleLogin, CredentialResponse } from "@react-oauth/google";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-hot-toast";
-import MeleteLogo1 from "@/../../public/assets/logoWhite.png";
+// import MeleteLogo1 from "@/../../public/assets/logoWhite.png";
 import AuthService from "@/services/user/AuthService";
 
 interface FormData {
@@ -873,11 +873,11 @@ const LoginCard: React.FC<LoginCardProps> = ({ onSubmit, className = "" }) => {
             <div className="z-10 text-center">
               <div className="mb-6">
                 <div className="flex justify-center">
-                  <img
+                  {/* <img
                     src={MeleteLogo1.src}
                     alt="Melete Mental Health Services Logo"
                     className="h-12 w-auto transition-transform duration-300"
-                  />
+                  /> */}
                 </div>
               </div>
 

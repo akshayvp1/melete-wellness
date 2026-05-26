@@ -22,7 +22,7 @@ const HelpSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-white" aria-labelledby="help-heading">
+   <section className="py-20" style={{ backgroundColor: '#D5EDE5' }} aria-labelledby="help-heading">
       <div className="container mx-auto px-6">
         <div className="max-w-5xl mx-auto text-center">
           <div className="mb-12">
@@ -54,13 +54,13 @@ const HelpSection: React.FC = () => {
               <p className="text-lg text-gray-700 mb-8 leading-relaxed">
                 Whether managing stress, anxiety, or seeking personal growth, our expert therapists are here to support your mental health needs.
               </p>
-              <Button 
+              {/* <Button 
                 href="/therapy"
                 icon={<ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />}
                 className="mx-auto"
               >
                 Start Your Therapy Journey
-              </Button>
+              </Button> */}
             </div>
           </div>
         </div>

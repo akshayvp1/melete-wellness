@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 const StartupLogosSection = () => {
   return (
-    <section className="py-12 px-4 sm:py-16 sm:px-6 lg:px-8 bg-gray-50">
+    <section className="py-12 px-4 sm:py-16 sm:px-6 lg:px-8" style={{ backgroundColor: '#D5EDE5' }}>
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-8 sm:mb-12">

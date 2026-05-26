@@ -129,7 +129,7 @@ const ParentSupportPage: React.FC = () => {
         }}
       />
       
-      <main className="min-h-screen bg-white pt-7">
+      <main className="min-h-screen pt-7" style={{ backgroundColor: '#D5EDE5' }}>
         <ParentSupportClient />
       </main>
     </>
