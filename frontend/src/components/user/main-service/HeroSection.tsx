@@ -13,7 +13,7 @@ import melteIcon from '@/../public/assets/Melete-logo.png';
 
 const HeroSection: React.FC = () => {
   return (
-    <div className="border-b border-gray-200 py-16" style={{ backgroundColor: '#D5EDE5' }}>
+    <div className="bg-white border-b border-gray-200 py-16">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>

@@ -84,9 +84,7 @@
 import { usePathname } from 'next/navigation';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { Toaster } from 'react-hot-toast';
-import Navbar from '@/components/navbar/Navbar'; 
-import Footer from '@/components/footer/footer';
-import ReduxProvider from '@/store/Provider';
+import {Navbar} from '@/components/layouts/navbar';
 
 const ClientLayout = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
@@ -107,7 +105,7 @@ const ClientLayout = ({ children }: { children: React.ReactNode }) => {
   );
 
   return (
-    <ReduxProvider>
+    
       <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID!}>
         <div className="flex flex-col min-h-screen">
           {/* Navbar - Only visible on mobile screens */}
@@ -119,7 +117,7 @@ const ClientLayout = ({ children }: { children: React.ReactNode }) => {
           <main className="flex-grow pt-0 bg-gray-50">
             {children}
           </main>
-          {!isLayoutHidden && <Footer />}
+          {/* {!isLayoutHidden && <Footer />} */}
         </div>
 
         <Toaster
@@ -149,7 +147,7 @@ const ClientLayout = ({ children }: { children: React.ReactNode }) => {
           }}
         />
       </GoogleOAuthProvider>
-    </ReduxProvider>
+    
   );
 };
 

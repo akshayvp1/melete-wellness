@@ -11,10 +11,12 @@ import AppDownloadSection from '@/components/user/about/AppDownloadSection';
 import StartupLogosSection from '@/components/user/certificate/startup';
 import OurTeam from '@/components/user/about/OurTeam';
 import FoundersNote from '@/components/company/founder-note';
+import { Navbar } from '@/components/layouts/navbar';
 
 export default function AboutClient() {
   return (
-    <main className="min-h-screen pt-7" style={{ backgroundColor: '#ffffff' }}>
+    <main className="min-h-screen pt-7" style={{ backgroundColor: 'bg-gradient-to-t from-[#17705A] via-[#4AB88F] to-white' }}>
+       <Navbar /> 
       <HeroSection />
       <MissionVisionSection />
       <FoundersNote/>
@@ -25,6 +27,7 @@ export default function AboutClient() {
       
       <OurTeam/>
       <StartupLogosSection />
+      <footer />
     </main>
   );
 }

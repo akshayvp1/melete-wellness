@@ -5,7 +5,6 @@ import { useRouter, usePathname } from 'next/navigation';
 import { LayoutDashboard, Users, UserPlus, UserCog, GraduationCap, Building2, LogOut, ChevronsLeft, ChevronsRight } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import companyLogo from '@/../public/assets/logoWhite.png';
-import AdminAuthService from '@/services/admin/AdminAuthService';
 
 // Utility for className merging (replacement for cn)
 const cn = (...classes: (string | undefined | null | false)[]): string => {
@@ -64,20 +63,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({ children })
     router.push(item.path);
   };
 
-  const handleLogout = async () => {
-    setIsLoggingOut(true);
-    try {
-      await AdminAuthService.logout();
-      localStorage.clear(); 
-      router.push('/admin-login');
-      toast.success('Successfully logged out!', { duration: 3000, position: 'top-right' });
-    } catch (error) {
-      console.error('Logout failed:', error);
-      toast.error('Logout failed. Please try again.');
-    } finally {
-      setIsLoggingOut(false);
-    }
-  };
+ 
 
   const navigationItems: NavItem[] = [
     { 
@@ -240,7 +226,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({ children })
             'w-full mt-3 text-white/80 hover:text-white hover:bg-white/10 flex items-center rounded-xl transition-all duration-200 px-4 py-2',
             isCompact && !isMobile ? 'p-2 h-10 justify-center' : 'justify-start'
           )}
-          onClick={handleLogout}
+          
           disabled={isLoggingOut}
         >
           <LogOut className={cn(

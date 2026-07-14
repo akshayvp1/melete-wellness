@@ -1,25 +1,11 @@
-
-
-
-
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    unoptimized: true
+    unoptimized: true,
   },
-  eslint: {
-    ignoreDuringBuilds: true 
+  turbopack: {
+    root: __dirname,
   },
-  // async rewrites() {
-  //   return [
-  //     {
-  //       source: '/api/:path*',
-  //       destination: 'https://your-api-url.com/api/:path*' // Update as needed
-  //     }
-  //   ]
-  // }
 };
 
-module.exports = nextConfig;
-
+export default nextConfig;

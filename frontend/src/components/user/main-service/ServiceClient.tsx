@@ -1,20 +1,19 @@
 'use client';
+
 import React from 'react';
 import HeroSection from '@/components/user/main-service/HeroSection';
 import AboutSection from '@/components/user/main-service/AboutSection';
 import SpecialtiesSection from '@/components/user/main-service/SpecialtiesSection';
-// import OfferingsSection from '@/components/user/service/what-we-offer';
-// import  PregnantsOffer  from '@/components/user/pregnants/pregnants-offer';
+import OfferingsSection from '@/components/user/service/what-we-offer';
 
 const MeleteServicesPage: React.FC = () => {
   return (
-    <div className="min-h-screen font-sans overflow-x-hidden text-gray-900" style={{ backgroundColor: '#D5EDE5' }}>
-      <main className="pt-10 m-0 l-0 pr-0">
+    <div className="min-h-screen bg-gradient-to-t from-[#17705A] via-[#4AB88F] to-white">
+      <main className="pt-10">
         <HeroSection />
         <AboutSection />
         <SpecialtiesSection />
-        {/* <PregnantsOffer/> */}
-        {/* <OfferingsSection /> */}
+        <OfferingsSection />
       </main>
     </div>
   );

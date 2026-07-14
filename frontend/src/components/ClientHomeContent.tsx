@@ -1,96 +1,41 @@
-// // src/app/ClientHomeContent.tsx
-// 'use client';
+"use client";
 
-// import React from 'react';
-// // import Improve from '@/components/user/melete-provide/SupportGroups';
-// // import TherapyImprovementsSection from '@/components/user/improve-with-us/TherapyImprovementsSection';
-// // import Experts from '@/components/user/experts/ExpertCounsellors';
-// // import WhatWeOffer from '@/components/user/service/what-we-offer';
-// // import SessionPlans from '@/components/user/service/session-plans';
-// // import SupportSubscription from '@/components/user/support-subscription/MentalHealthCTA';
-// import WhatsAppButton from '@/components/WhatsAppButton';
-// import Performance from '@/components/user/performance/performance';
-// // import  PregnantsOffer  from '@/components/user/pregnants/pregnants-offer';
-// import HomeScreen from '@/components/user/home/main-screen';
-// import Homecard from '@/components/user/home/downloadp-card';
-// import Banner from '@/components/user/home/community';
-// import Mobile from '@/components/user/home/mobile';
-// import MeleteConsultation from '@/components/user/home/melete-consultation';
-// import AiSupport from '@/components/user/home/ai-support';
-// export default function ClientHomeContent() {
-//   return (
-//     <div className="min-h-screen bg-gradient-to-b from-[#F9F9F9] to-white font-sans overflow-x-hidden text-gray-900">
-//       <main className="pt-0" role="main">
-//         <HomeScreen />
-//            <MeleteConsultation />
-//         {/* <Mobile /> */}
-//         <Banner />
-     
-//         <AiSupport/>
-        
-//         {/* <TherapyImprovementsSection /> */}
-//         {/* <Performance /> */}
-       
-//         {/* <Experts /> */}
-//         {/* <PregnantsOffer/> */}
-//         {/* <WhatWeOffer /> */}
-//         {/* <SessionPlans /> */}
-        
-//         {/* <SupportSubscription /> */}
-//       </main>
-//       <Homecard />
-//       <WhatsAppButton />
-//     </div>
-//   );
-// }
+import { cn } from "@/lib/utils";
+import { PAGE_GRADIENT } from "@/lib/constants";
+import { AuroraFlow } from "@/components/background/aurora-flow";
+import { BackgroundCurves } from "@/components/background/background-curves";
+import { ConnectionField } from "@/components/background/connection-field";
+import { Navbar } from "@/components/layouts/navbar";
+import { Footer } from "@/components/layouts/footer";
+import { Hero } from "@/components/sections/hero";
+import { ConsultationSteps } from "@/components/sections/consultation-steps";
+import { OnDemandAndAI } from "@/components/sections/on-demand-and-ai";
+import { ForProfessionals } from "@/components/sections/for-professionals";
+import { TrainAndEmpower } from "@/components/sections/train-and-empower";
+import { Gallery } from "@/components/gallery/gallery";
+// import { Collaborators } from "@/components/sections/collaborators";
+import { AppFeatures } from "@/components/app-features/app-features";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
-
-
-
-
-
-// src/app/ClientHomeContent.tsx
-'use client';
-
-import React from 'react';
-// import Improve from '@/components/user/melete-provide/SupportGroups';
-// import TherapyImprovementsSection from '@/components/user/improve-with-us/TherapyImprovementsSection';
-// import Experts from '@/components/user/experts/ExpertCounsellors';
-// import WhatWeOffer from '@/components/user/service/what-we-offer';
-// import SessionPlans from '@/components/user/service/session-plans';
-// import SupportSubscription from '@/components/user/support-subscription/MentalHealthCTA';
-import WhatsAppButton from '@/components/WhatsAppButton';
-import Performance from '@/components/user/performance/performance';
-// import  PregnantsOffer  from '@/components/user/pregnants/pregnants-offer';
-import HomeScreen from '@/components/user/home/main-screen';
-import Homecard from '@/components/user/home/downloadp-card';
-import Banner from '@/components/user/home/community';
-import Mobile from '@/components/user/home/mobile';
-import MeleteConsultation from '@/components/user/home/melete-consultation';
-import AiSupport from '@/components/user/home/ai-support';
-export default function ClientHomeContent() {
+export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#F9F9F9] to-white font-sans overflow-x-hidden text-gray-900">
-      <main className="pt-0 lg:pt-0 pt-20" role="main">
-        <HomeScreen />
-           <MeleteConsultation />
-        {/* <Mobile /> */}
-        <Banner />
-     
-        <AiSupport/>
-        
-        {/* <TherapyImprovementsSection /> */}
-        {/* <Performance /> */}
-       
-        {/* <Experts /> */}
-        {/* <PregnantsOffer/> */}
-        {/* <WhatWeOffer /> */}
-        {/* <SessionPlans /> */}
-        
-        {/* <SupportSubscription /> */}
-      </main>
-      <Homecard />
+    <main className={cn(PAGE_GRADIENT, "relative text-[#12241F]")}>
+      <AuroraFlow />
+      <BackgroundCurves />
+      <ConnectionField />
+      <Navbar />
+      <Hero />
+      <ConsultationSteps />
+      <OnDemandAndAI />
+      <ForProfessionals />
+      <TrainAndEmpower />
+      <Gallery />
+      {/* <Collaborators /> */}
+      <AppFeatures />
+      <Footer />
+
+      {/* Floating WhatsApp contact button, shown on every section of the page */}
       <WhatsAppButton />
-    </div>
+    </main>
   );
 }

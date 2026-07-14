@@ -36,7 +36,7 @@ const ServicesSection: React.FC = () => {
   ];
 
   return (
-    <section ref={servicesRef} className="py-16 lg:py-24" style={{ backgroundColor: '#D5EDE5' }}>
+    <section ref={servicesRef} className="py-16 lg:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`text-center mb-16 transform transition-all duration-1000 ${
           isServicesVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'

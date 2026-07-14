@@ -666,7 +666,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-hot-toast";
 // import MeleteLogo1 from "@/../../public/assets/logoWhite.png";
-import AuthService from "@/services/user/AuthService";
+// import AuthService from "@/services/user/AuthService";
 
 interface FormData {
   name?: string;
@@ -705,65 +705,65 @@ const LoginCard: React.FC<LoginCardProps> = ({ onSubmit, className = "" }) => {
     }));
   };
 
-  const handleSubmit = async () => {
-    // Basic validation
-    if (isSignUp) {
-      if (
-        !formData.name ||
-        !formData.email ||
-        !formData.password ||
-        !formData.confirmPassword
-      ) {
-        toast.error("Please fill in all required fields");
-        return;
-      }
-      if (formData.password !== formData.confirmPassword) {
-        toast.error("Passwords do not match");
-        return;
-      }
-    } else {
-      if (!formData.email || !formData.password) {
-        toast.error("Please fill in all required fields");
-        return;
-      }
-    }
+  // const handleSubmit = async () => {
+  //   // Basic validation
+  //   if (isSignUp) {
+  //     if (
+  //       !formData.name ||
+  //       !formData.email ||
+  //       !formData.password ||
+  //       !formData.confirmPassword
+  //     ) {
+  //       toast.error("Please fill in all required fields");
+  //       return;
+  //     }
+  //     if (formData.password !== formData.confirmPassword) {
+  //       toast.error("Passwords do not match");
+  //       return;
+  //     }
+  //   } else {
+  //     if (!formData.email || !formData.password) {
+  //       toast.error("Please fill in all required fields");
+  //       return;
+  //     }
+  //   }
 
-    setIsLoading(true);
-    try {
-      // Call AuthService.userLogin with the form data
-      const result = await AuthService.userLogin({
-        email: formData.email,
-        password: formData.password,
-        ...(isSignUp && {
-          name: formData.name,
-          mobile: formData.mobile,
+  //   setIsLoading(true);
+  //   try {
+  //     // Call AuthService.userLogin with the form data
+  //     const result = await AuthService.userLogin({
+  //       email: formData.email,
+  //       password: formData.password,
+  //       ...(isSignUp && {
+  //         name: formData.name,
+  //         mobile: formData.mobile,
           
-        }),
-      });
+  //       }),
+  //     });
 
-      // Handle successful login/signup
-      if (onSubmit) {
-        onSubmit(formData, isSignUp);
-      }
+  //     // Handle successful login/signup
+  //     if (onSubmit) {
+  //       onSubmit(formData, isSignUp);
+  //     }
 
-      console.log("Authentication successful:", result);
-      toast.success(
-        isSignUp ? "Account created successfully!" : "Login successful!"
-      );
+  //     console.log("Authentication successful:", result);
+  //     toast.success(
+  //       isSignUp ? "Account created successfully!" : "Login successful!"
+  //     );
 
-      // Set login success state to show the link
-      setLoginSuccess(true);
-    } catch (error) {
-      console.error("Authentication failed:", error);
-      toast.error(
-        `Authentication failed: ${
-          error instanceof Error ? error.message : "Please try again"
-        }`
-      );
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  //     // Set login success state to show the link
+  //     setLoginSuccess(true);
+  //   } catch (error) {
+  //     console.error("Authentication failed:", error);
+  //     toast.error(
+  //       `Authentication failed: ${
+  //         error instanceof Error ? error.message : "Please try again"
+  //       }`
+  //     );
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
 
   const decodeJWTToken = (token: string) => {
     try {
@@ -782,56 +782,56 @@ const LoginCard: React.FC<LoginCardProps> = ({ onSubmit, className = "" }) => {
     }
   };
 
-  const handleGoogleSuccess = async (
-    credentialResponse: CredentialResponse
-  ) => {
-    if (!credentialResponse.credential) {
-      toast.error("Google authentication failed - no credential received");
-      return;
-    }
+  // const handleGoogleSuccess = async (
+  //   credentialResponse: CredentialResponse
+  // ) => {
+  //   if (!credentialResponse.credential) {
+  //     toast.error("Google authentication failed - no credential received");
+  //     return;
+  //   }
 
-    setIsLoading(true);
+  //   setIsLoading(true);
 
-    try {
-      // Decode the JWT token to get user info
-      const userInfo = decodeJWTToken(credentialResponse.credential);
-      console.log("User info from Google:", userInfo);
+  //   try {
+  //     // Decode the JWT token to get user info
+  //     const userInfo = decodeJWTToken(credentialResponse.credential);
+  //     console.log("User info from Google:", userInfo);
 
-      // Call your backend Google login with the credential
-      const result = await AuthService.googleLogin(
-        credentialResponse.credential
-      );
-      console.log("Google login successful:", result);
+  //     // Call your backend Google login with the credential
+  //     const result = await AuthService.googleLogin(
+  //       credentialResponse.credential
+  //     );
+  //     console.log("Google login successful:", result);
 
-      // Handle successful login
-      if (onSubmit) {
-        onSubmit(
-          {
-            email: userInfo.email,
-            password: "",
-            name: userInfo.name,
-          },
-          false
-        );
-      }
+  //     // Handle successful login
+  //     if (onSubmit) {
+  //       onSubmit(
+  //         {
+  //           email: userInfo.email,
+  //           password: "",
+  //           name: userInfo.name,
+  //         },
+  //         false
+  //       );
+  //     }
 
-      toast.success("Google login successful!");
+  //     toast.success("Google login successful!");
 
-      // Redirect to home page after successful Google login
-      setTimeout(() => {
-        router.push("/");
-      }, 1500); // Wait 1.5 seconds to show the toast message
-    } catch (error) {
-      console.error("Google login failed:", error);
-      toast.error(
-        `Google login failed: ${
-          error instanceof Error ? error.message : "Unknown error"
-        }`
-      );
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  //     // Redirect to home page after successful Google login
+  //     setTimeout(() => {
+  //       router.push("/");
+  //     }, 1500); // Wait 1.5 seconds to show the toast message
+  //   } catch (error) {
+  //     console.error("Google login failed:", error);
+  //     toast.error(
+  //       `Google login failed: ${
+  //         error instanceof Error ? error.message : "Unknown error"
+  //       }`
+  //     );
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
 
   const handleGoogleError = () => {
     console.error("Google login failed");
@@ -924,7 +924,7 @@ const LoginCard: React.FC<LoginCardProps> = ({ onSubmit, className = "" }) => {
                     isLoading ? "opacity-50 pointer-events-none" : ""
                   }`}
                 >
-                  <GoogleLogin
+                  {/* <GoogleLogin
                     onSuccess={handleGoogleSuccess}
                     onError={handleGoogleError}
                     useOneTap={false}
@@ -932,7 +932,7 @@ const LoginCard: React.FC<LoginCardProps> = ({ onSubmit, className = "" }) => {
                     size="large"
                     width="100%"
                     text={isSignUp ? "signup_with" : "signin_with"}
-                  />
+                  /> */}
                 </div>
                 {isLoading && (
                   <div className="text-center text-sm text-gray-500 mt-2">

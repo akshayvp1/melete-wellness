@@ -1,94 +1,3 @@
-// // // src/app/about/page.tsx
-// // import type { Metadata } from 'next';
-// // import AboutClient from '@/components/user/about/AboutClient';
-// // import SEO from '@/components/SEO';
-
-// // export const metadata: Metadata = {
-// //   title: 'About Melete | Your Trusted Mental Health Support Partner',
-// //   description: 'Learn about Melete’s mission to provide 24/7 mental health support worldwide.',
-// //   keywords: [
-// //     'about Melete',
-// //     'mental health support',
-// //     'mental health mission',
-// //     'mental health services',
-// //     '24/7 mental wellness',
-// //   ],
-// //   openGraph: {
-// //     title: 'About Melete | Your Trusted Mental Health Support Partner',
-// //     description: 'Learn about Melete’s mission to provide 24/7 mental health support worldwide.',
-// //     url: 'https://meletewellness.com/user/about',
-// //     siteName: 'Melete Wellness',
-// //   },
-// //   twitter: {
-// //     card: 'summary_large_image',
-// //     title: 'About Melete | Your Trusted Mental Health Support Partner',
-// //     description: 'Learn about Melete’s mission to provide 24/7 mental health support worldwide.',
-// //   },
-// // };
-
-// // export default function AboutPage() {
-// //   return (
-// //     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-gray-50 pt-7">
-// //       <SEO />
-// //       <AboutClient />
-// //     </div>
-// //   );
-// // }
-
-
-
-
-
-// import type { Metadata } from 'next';
-// import AboutClient from '@/components/user/about/AboutClient';
-
-// export const metadata: Metadata = {
-//   title: 'About Melete | Your Trusted Mental Health Support Partner',
-//   description: 'Learn about Melete\'s mission to provide accessible 24/7 mental health support worldwide. Discover how we\'re revolutionizing mental wellness care with certified professionals.',
-//   keywords: [
-//     'about Melete wellness',
-//     'mental health mission',
-//     'online mental health services',
-//     'certified mental health counselors',
-//     '24/7 mental wellness support',
-//     'mental health platform story'
-//   ],
-//   alternates: {
-//     canonical: 'https://www.meletewellness.com/user/about' // Clean URL
-//   },
-//   openGraph: {
-//     title: 'About Melete | Your Trusted Mental Health Support Partner',
-//     description: 'Learn about Melete\'s mission to provide accessible 24/7 mental health support worldwide.',
-//     url: 'https://www.meletewellness.com/user/about',
-//     siteName: 'Melete Wellness',
-//     type: 'website',
-//     images: [
-//       {
-//         url: 'https://www.meletewellness.com/images/logo.png',
-//         width: 1200,
-//         height: 630,
-//         alt: 'About Melete Mental Health Support'
-//       }
-//     ]
-//   },
-//   twitter: {
-//     card: 'summary_large_image',
-//     title: 'About Melete | Your Trusted Mental Health Support Partner',
-//     description: 'Learn about Melete\'s mission to provide accessible 24/7 mental health support worldwide.',
-//     images: ['https://www.meletewellness.com/images/logo.png']
-//   },
-// };
-
-// export default function AboutPage() {
-//   return (
-//     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-gray-50 pt-7">
-//       <AboutClient />
-//     </div>
-//   );
-// }
-
-
-
 
 import type { Metadata } from 'next';
 import AboutClient from '@/components/user/about/AboutClient';
@@ -199,7 +108,7 @@ export default function AboutPage() {
         }}
       />
       
-     <div className="min-h-screen pt-7" style={{ backgroundColor: '#D5EDE5' }}>
+     <div className="min-h-screen pt-7" style={{ backgroundColor: 'bg-gradient-to-t from-[#17705A] via-[#4AB88F] to-white' }}>
         <AboutClient />
       </div>
     </>

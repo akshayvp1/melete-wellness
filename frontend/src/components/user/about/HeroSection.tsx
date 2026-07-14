@@ -6,7 +6,7 @@ import SecondaryButton from '@/components/user/about/SecondaryButton';
 
 const HeroSection: React.FC = () => {
   return (
-    <header className="relative py-20" style={{ backgroundColor: '#ffffff' }} role="banner">
+    <header className="relative py-20" style={{ backgroundColor: 'bg-gradient-to-t from-[#17705A] via-[#4AB88F] to-white' }} role="banner">
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center max-w-6xl mx-auto">
           <Badge icon={<Stethoscope className="w-5 h-5" aria-hidden="true" />} className="mb-8">

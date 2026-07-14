@@ -150,7 +150,7 @@ export default function AdultSupportPage() {
         }}
       />
       
-      <div className="min-h-screen pt-7" style={{ backgroundColor: '#D5EDE5' }}>
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-gray-50 pt-7">
         <AdultSupportClient />
       </div>
     </>
