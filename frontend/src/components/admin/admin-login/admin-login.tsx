@@ -3,8 +3,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { HiOutlineMail, HiOutlineLockClosed } from 'react-icons/hi';
-import AdminAuthService from '@/services/admin/AdminAuthService'; // Adjust the path as needed
-import { useRouter } from 'next/navigation';
 
 interface FormErrors {
   email?: string;
@@ -16,8 +14,6 @@ const AdminLogin: React.FC = () => {
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const router = useRouter();
 
   // Handle input changes
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
@@ -44,26 +40,13 @@ const AdminLogin: React.FC = () => {
   };
 
   // Handle form submission
-  const handleSubmit = async (e: React.FormEvent): Promise<void> => {
+  const handleSubmit = (e: React.FormEvent): void => {
     e.preventDefault();
     if (!validateForm()) return;
 
-    setIsLoading(true);
-    try {
-      
-      const response = await AdminAuthService.login(email, password);
-     
-      setEmail('');
-      setPassword('');
-      setErrors({});
-      router.push('/admin/dashboard');
-    } catch (error: any) {
-      console.error('Login failed:', error);
-      setErrors({ server: error.message || 'Login failed. Please try again.' });
-    } finally {
-      setIsLoading(false);
-    }
+    setErrors({ server: 'Admin login is unavailable on this static site.' });
   };
+
 
   // Animation variants
   const formVariants = {
@@ -103,7 +86,6 @@ const AdminLogin: React.FC = () => {
             placeholder="Email address"
             required
             aria-label="Email address"
-            disabled={isLoading}
           />
           {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
         </div>
@@ -120,7 +102,6 @@ const AdminLogin: React.FC = () => {
             placeholder="Password"
             required
             aria-label="Password"
-            disabled={isLoading}
           />
           {errors.password && <p className="text-red-500 text-xs mt-1">{errors.password}</p>}
         </div>
@@ -129,9 +110,8 @@ const AdminLogin: React.FC = () => {
           type="submit"
           className="w-full py-2.5 px-4 bg-[#31A382] text-white font-medium rounded-lg hover:bg-[#2F9B7A] transition-all duration-200 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label="Login"
-          disabled={isLoading}
         >
-          {isLoading ? 'Logging in...' : 'Login'}
+          Login
         </button>
       </motion.form>
     </motion.div>

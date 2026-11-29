@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import React, { useState } from 'react';
+import { toast } from 'react-hot-toast';
 import { 
   Users, 
   Calendar, 
@@ -22,7 +22,6 @@ import {
   Shield,
   ShieldOff
 } from 'lucide-react';
-import CounsellorManagingService from '@/services/admin/CounsellorManagingService';
 import { Consultant } from '@/types/types';
 
 // Interface definitions
@@ -40,38 +39,118 @@ interface StatusInfo {
   color: string;
 }
 
+const staticCounsellors: Consultant[] = [
+  {
+    id: 'himanshi-singh',
+    name: 'Dr Himanshi Singh',
+    qualification: 'Clinical Psychologist',
+    expertise: ['Clinical Psychology', 'Emotional Disorders'],
+    languages: ['English', 'Hindi'],
+    counsellingTypes: ['Individual', 'Online'],
+    experience: 5,
+    location: 'Kerala',
+    image: '/images/himanshi.png',
+    bio: 'Clinical psychologist experienced in diagnosing and evaluating mental and emotional disorders.',
+    email: 'info@meletewellness.com',
+    phone: '',
+    specialization: 'Clinical Psychology',
+    rating: 4.9,
+    sessions: 1240,
+    isBlocked: false,
+    isVerified: true,
+    createdAt: '2024-01-10',
+  },
+  {
+    id: 'sangeetha',
+    name: 'Sangeetha',
+    qualification: 'Therapist',
+    expertise: ['Emotional Support', 'Academic Challenges'],
+    languages: ['English', 'Tamil'],
+    counsellingTypes: ['Individual', 'Online'],
+    experience: 3,
+    location: 'Kerala',
+    image: '/images/sangeetha.png',
+    bio: 'Counselling psychologist supporting emotional, academic and personal challenges.',
+    email: 'info@meletewellness.com',
+    phone: '',
+    specialization: 'Counselling Psychology',
+    rating: 4.8,
+    sessions: 860,
+    isBlocked: false,
+    isVerified: true,
+    createdAt: '2024-02-15',
+  },
+  {
+    id: 'anjali-m',
+    name: 'Anjali M',
+    qualification: 'Consultant Psychologist',
+    expertise: ['Personal Growth', 'Confidential Counselling'],
+    languages: ['English', 'Malayalam'],
+    counsellingTypes: ['Individual', 'Online'],
+    experience: 2,
+    location: 'Kerala',
+    image: '/images/anjali.png',
+    bio: 'Professional counsellor providing a safe and confidential space for personal growth.',
+    email: 'info@meletewellness.com',
+    phone: '',
+    specialization: 'Consultant Psychology',
+    rating: 4.7,
+    sessions: 540,
+    isBlocked: false,
+    isVerified: true,
+    createdAt: '2024-03-20',
+  },
+  {
+    id: 'sahla-shirin',
+    name: 'Sahla Shirin',
+    qualification: 'Consultant Psychologist',
+    expertise: ['Counselling', 'Psychology Education'],
+    languages: ['Malayalam'],
+    counsellingTypes: ['Individual', 'Online'],
+    experience: 2,
+    location: 'Kerala',
+    image: '/images/shahla-sherin.jpg',
+    bio: 'Consultant psychologist with experience in counselling and psychology education.',
+    email: 'info@meletewellness.com',
+    phone: '',
+    specialization: 'Consultant Psychology',
+    rating: 4.8,
+    sessions: 410,
+    isBlocked: false,
+    isVerified: true,
+    createdAt: '2024-04-05',
+  },
+  {
+    id: 'anila-kp',
+    name: 'Anila KP',
+    qualification: 'Clinical Psychologist',
+    expertise: ['Stress', 'Relationships', 'Emotional Wellbeing'],
+    languages: ['English', 'Malayalam'],
+    counsellingTypes: ['Individual', 'Online'],
+    experience: 1,
+    location: 'Kerala',
+    image: '/images/anila.png',
+    bio: 'Supports adolescents and adults with stress, relationships and emotional wellbeing.',
+    email: 'info@meletewellness.com',
+    phone: '',
+    specialization: 'Clinical Psychology',
+    rating: 4.6,
+    sessions: 280,
+    isBlocked: true,
+    isVerified: true,
+    createdAt: '2024-05-12',
+  },
+];
+
 const AdminHome: React.FC = () => {
-  const router = useRouter();
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [statusFilter, setStatusFilter] = useState<string>('All');
-  const [showAddModal, setShowAddModal] = useState<boolean>(false);
-  const [consultants, setConsultants] = useState<Consultant[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [consultants, setConsultants] = useState<Consultant[]>(staticCounsellors);
   const [error, setError] = useState<string | null>(null);
   const [blockingConsultant, setBlockingConsultant] = useState<string | null>(null);
 
-  // Fetch consultants from API
-  useEffect(() => {
-    const fetchConsultants = async (): Promise<void> => {
-      try {
-        setLoading(true);
-        setError(null);
-        const data = await CounsellorManagingService.getCounsellors();
-        setConsultants(data);
-      } catch (err: any) {
-        setError(err.message || 'Failed to fetch counsellors');
-        console.error('Error fetching consultants:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchConsultants();
-  }, []);
-
-  // Navigation function
   const handleAddCounsellor = (): void => {
-    router.push('/admin/add-counsellor');
+    toast.error('Adding counsellors is unavailable on this static site.');
   };
 
   // Calculate dashboard stats from real data
@@ -154,33 +233,22 @@ const AdminHome: React.FC = () => {
     }
   };
 
-  const handleBlockUnblock = async (consultant: Consultant): Promise<void> => {
-    try {
-      setBlockingConsultant(consultant.id);
-      setError(null);
-      
-      const isBlocked = Boolean(consultant.isBlocked);
-      
-      if (isBlocked) {
-        await CounsellorManagingService.unblockCounsellor(consultant.id);
-      } else {
-        await CounsellorManagingService.blockCounsellor(consultant.id);
-      }
-      
-      // Refresh the consultants list
-      const updatedConsultants = await CounsellorManagingService.getCounsellors();
-      setConsultants(updatedConsultants);
-    } catch (err: any) {
-      setError(err.message || 'Failed to update counsellor status');
-      console.error('Error updating counsellor status:', err);
-    } finally {
-      setBlockingConsultant(null);
-    }
+  const handleBlockUnblock = (consultant: Consultant): void => {
+    setBlockingConsultant(consultant.id);
+    setError(null);
+    setConsultants((prev) =>
+      prev.map((item) =>
+        item.id === consultant.id
+          ? { ...item, isBlocked: !item.isBlocked }
+          : item
+      )
+    );
+    setBlockingConsultant(null);
   };
 
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>): void => {
     const target = e.target as HTMLImageElement;
-    target.src = 'https://via.placeholder.com/48';
+    target.src = '/images/logo.png';
   };
 
   return (
@@ -291,17 +359,8 @@ const AdminHome: React.FC = () => {
                 </div>
               </div>
 
-              {/* Loading State */}
-              {loading && (
-                <div className="p-8 text-center">
-                  <Loader2 className="w-8 h-8 animate-spin mx-auto text-[#015F4A]" />
-                  <p className="mt-2 text-gray-600">Loading counsellors...</p>
-                </div>
-              )}
-
               {/* Counsellors List */}
-              {!loading && (
-                <div className="divide-y divide-gray-100">
+              <div className="divide-y divide-gray-100">
                   {filteredConsultants.length === 0 ? (
                     <div className="p-8 text-center">
                       <p className="text-gray-500">No counsellors found</p>
@@ -317,7 +376,7 @@ const AdminHome: React.FC = () => {
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-4">
                               <img
-                                src={consultant.image || 'https://via.placeholder.com/48'}
+                                src={consultant.image || '/images/logo.png'}
                                 alt={consultant.name}
                                 className="w-12 h-12 rounded-full object-cover border-2 border-gray-100"
                                 onError={handleImageError}
@@ -381,8 +440,7 @@ const AdminHome: React.FC = () => {
                       );
                     })
                   )}
-                </div>
-              )}
+              </div>
             </div>
           </div>
 

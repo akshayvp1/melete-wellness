@@ -43,9 +43,9 @@ export const EXPERT_PLAY_STORE_URL =
 /* ------------------------------------------------------------------ */
 
 export const NAV_LINKS = [
-  { label: "Service", href: "/user/service" },
+  { label: "Home", href: "/" },
   { label: "About", href: "/user/about" },
-  { label: "Experts", href: "/user/experts" },
+  { label: "Services", href: "/user/service" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -327,31 +327,6 @@ export const FOOTER_COLUMNS: {
     links: [
       { label: "Service", href: "/user/service" },
       { label: "Contact Us", href: "/user/contact" },
-    ],
-  },
-  {
-    title: "Specialized Care",
-    links: [
-      {
-        label: "Child Support",
-        href: "/user/child-support",
-      },
-      {
-        label: "Adult Support",
-        href: "/user/adult-support",
-      },
-      {
-        label: "Parent Support",
-        href: "/user/parent-support",
-      },
-      {
-        label: "Pregnancy Support",
-        href: "/user/pregnancy-support",
-      },
-      {
-        label: "Old Age Support",
-        href: "/user/oldage-support",
-      },
     ],
   },
   {

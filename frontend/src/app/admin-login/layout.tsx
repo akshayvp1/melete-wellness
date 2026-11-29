@@ -2,8 +2,8 @@
 
 
 // src/app/user/layout.tsx
-import Navbar from '@/components/navbar/Navbar';
-import Footer from '@/components/footer/footer';
+import { Navbar } from '@/components/layouts/navbar';
+import { Footer } from '@/components/layouts/footer';
 import '@/app/globals.css';
 
 export default function AdminLoginLayout({ children }: { children: React.ReactNode }) {
