@@ -1,4 +1,4 @@
-import {
+﻿import {
   Download,
   Video,
   Shield,
@@ -325,8 +325,8 @@ export const FOOTER_COLUMNS: {
   {
     title: "Company",
     links: [
-      { label: "Service", href: "http://localhost:3000/user/service" },
-      { label: "Contact Us", href: "http://localhost:3000/user/contact" },
+      { label: "Service", href: "/user/service" },
+      { label: "Contact Us", href: "/user/contact" },
     ],
   },
   {
@@ -334,33 +334,33 @@ export const FOOTER_COLUMNS: {
     links: [
       {
         label: "Child Support",
-        href: "http://localhost:3000/user/child-support",
+        href: "/user/child-support",
       },
       {
         label: "Adult Support",
-        href: "http://localhost:3000/user/adult-support",
+        href: "/user/adult-support",
       },
       {
         label: "Parent Support",
-        href: "http://localhost:3000/user/parent-support",
+        href: "/user/parent-support",
       },
       {
         label: "Pregnancy Support",
-        href: "http://localhost:3000/user/pregnancy-support",
+        href: "/user/pregnancy-support",
       },
       {
         label: "Old Age Support",
-        href: "http://localhost:3000/user/oldage-support",
+        href: "/user/oldage-support",
       },
     ],
   },
   {
     title: "Legal",
     links: [
-      { label: "Privacy Policy", href: "http://localhost:3000/privacy" },
+      { label: "Privacy Policy", href: "/privacy" },
       {
         label: "Terms of Service",
-        href: "http://localhost:3000/terms-and-condition",
+        href: "/terms-and-condition",
       },
     ],
   },

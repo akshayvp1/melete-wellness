@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 /**
  * Melete — India's Leading Psychologist Network
@@ -235,25 +235,25 @@ const FOOTER_COLUMNS: { title: string; links: { label: string; href: string }[] 
   {
     title: "Company",
     links: [
-      { label: "Service", href: "http://localhost:3000/user/service" },
-      { label: "Contact Us", href: "http://localhost:3000/user/contact" },
+      { label: "Service", href: "/user/service" },
+      { label: "Contact Us", href: "/user/contact" },
     ],
   },
   {
     title: "Specialized Care",
     links: [
-      { label: "Child Support", href: "http://localhost:3000/user/child-support" },
-      { label: "Adult Support", href: "http://localhost:3000/user/adult-support" },
-      { label: "Parent Support", href: "http://localhost:3000/user/parent-support" },
-      { label: "Pregnancy Support", href: "http://localhost:3000/user/pregnancy-support" },
-      { label: "Old Age Support", href: "http://localhost:3000/user/oldage-support" },
+      { label: "Child Support", href: "/user/child-support" },
+      { label: "Adult Support", href: "/user/adult-support" },
+      { label: "Parent Support", href: "/user/parent-support" },
+      { label: "Pregnancy Support", href: "/user/pregnancy-support" },
+      { label: "Old Age Support", href: "/user/oldage-support" },
     ],
   },
   {
     title: "Legal",
     links: [
-      { label: "Privacy Policy", href: "http://localhost:3000/privacy" },
-      { label: "Terms of Service", href: "http://localhost:3000/terms-and-condition" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms-and-condition" },
     ],
   },
 ];
