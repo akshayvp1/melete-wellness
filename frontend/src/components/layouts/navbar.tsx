@@ -1,19 +1,18 @@
 "use client";
 
-/**
- * Navbar — same gradient as the page, so it never reads as separate.
- */
-
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { buttonVariants } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { NAV_LINKS } from "@/lib/constants";
+import { buttonVariants } from "@/components/ui/button";
+import { NAV_LINKS, ROUTES, SITE } from "@/config/site";
+import { cn } from "@/lib/utils";
+import { MobileMenu } from "./mobile-menu";
 
+/** Fixed top navigation. Turns solid once the page scrolls. */
 export function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -24,106 +23,61 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const closeMenu = () => setOpen(false);
+  // Close the mobile menu after navigating.
+  useEffect(() => setOpen(false), [pathname]);
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
-        scrolled || open ? "bg-[#FBF9F5]/85 backdrop-blur-md" : "bg-transparent"
+        scrolled || open ? "bg-brand-page/95 shadow-sm backdrop-blur-md" : "bg-transparent"
       )}
     >
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:h-24">
-        <a href="/" className="flex shrink-0 items-center">
-          <Image
-            src="/assets/Melete-logo-2.svg"
-            alt="Melete"
-            width={220}
-            height={64}
-            priority
-            className="h-12 w-auto sm:h-14 lg:h-16"
-          />
-        </a>
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:h-24 sm:px-6">
+        <Link href={ROUTES.home} className="flex shrink-0 items-center" aria-label="Melete home">
+          <Image src={SITE.logo} alt={SITE.name} width={220} height={64} priority
+            className="h-12 w-auto sm:h-14 lg:h-16" />
+        </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.label}
+            <Link
+              key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[#0A4F3F]/80 transition-colors hover:text-[#0A4F3F]"
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={cn(
+                "text-sm font-medium transition-colors hover:text-brand-dark",
+                isActive(link.href) ? "text-brand-dark" : "text-brand-dark/70"
+              )}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <a
-            href="/user/login"
-            className={cn(
-              buttonVariants({ variant: "ghost" }),
-              "rounded-full text-[#0A4F3F] hover:bg-white/50 hover:text-[#0A4F3F]"
-            )}
-          >
-            {/* Login */}
-          </a>
-          <a
-            href="https://apps.apple.com/in/app/melete-find-your-psychologist/id6747531288"
-            className={cn(buttonVariants(), "rounded-full bg-[#0E6B54] hover:bg-[#0A4F3F]")}
-          >
-            Find an Expert
-          </a>
-        </div>
+        <Link
+          href={ROUTES.counsellors}
+          className={cn(buttonVariants(), "hidden rounded-full bg-brand hover:bg-brand-dark md:inline-flex")}
+        >
+          Find an Expert
+        </Link>
 
         <button
-          className="grid h-9 w-9 place-items-center rounded-full text-[#0A4F3F] md:hidden"
+          type="button"
+          className="grid size-10 place-items-center rounded-full text-brand-dark md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="mobile-menu"
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden bg-[#FBF9F5]/95 backdrop-blur-md md:hidden"
-          >
-            <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-6">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={closeMenu}
-                  className="text-base font-medium text-[#0A4F3F]"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <Separator className="bg-white/50" />
-              <a
-                href="/user/login"
-                onClick={closeMenu}
-                className={cn(buttonVariants({ variant: "outline" }), "rounded-full border-[#0E6B54]/25 text-[#0A4F3F]")}
-              >
-                Login
-              </a>
-              <a
-                href="/user/experts"
-                onClick={closeMenu}
-                className={cn(buttonVariants(), "rounded-full bg-[#0E6B54] hover:bg-[#0A4F3F]")}
-              >
-                Find an Expert
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <MobileMenu open={open} isActive={isActive} />
     </header>
   );
 }

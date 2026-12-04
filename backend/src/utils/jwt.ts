@@ -32,7 +32,7 @@ export const verifyAccessToken = (token: string): Promise<ITokenPayload> => {
         typeof decoded === "string" ||
         !("id" in decoded && "email" in decoded && "role" in decoded)
       ) {
-        console.error("Invalid access token payload:", decoded);
+        console.error("Invalid access token payload");
         return reject(new Error("Invalid token payload"));
       }
       resolve(decoded as ITokenPayload);
@@ -52,7 +52,7 @@ export const verifyRefreshToken = (token: string): Promise<ITokenPayload> => {
         typeof decoded === "string" ||
         !("id" in decoded && "email" in decoded && "role" in decoded)
       ) {
-        console.error("Invalid refresh token payload:", decoded);
+        console.error("Invalid refresh token payload");
         return reject(new Error("Invalid token payload"));
       }
       resolve(decoded as ITokenPayload);

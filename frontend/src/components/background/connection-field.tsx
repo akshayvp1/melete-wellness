@@ -1,14 +1,8 @@
 "use client";
 
-/**
- * ConnectionField — the ambient, page-wide signature.
- * A fixed canvas of quiet drifting nodes, linked to near neighbours.
- * This is what ties every section together into one continuous
- * surface instead of stacked, separate blocks.
- */
-
 import { useEffect, useRef } from "react";
 
+/** Page-wide canvas of slowly drifting nodes linked to near neighbours. */
 export function ConnectionField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 

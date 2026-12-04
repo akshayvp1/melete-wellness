@@ -1,153 +1,109 @@
-import React from 'react';
-import type { Metadata } from 'next';
-import ServiceClient from '@/components/user/main-service/ServiceClient';
+import { JsonLd } from "@/components/shared/json-ld";
+import type { Metadata } from "next";
+import { VisionMission } from "@/components/user/about/vision-mission";
+import { ServicesHero } from "@/components/user/service/services-hero";
+import { Specialties } from "@/components/user/service/specialties";
+import { WhatWeOffer } from "@/components/user/service/what-we-offer";
+import { ROUTES, SITE } from "@/config/site";
+
+const PAGE_URL = `${SITE.url}${ROUTES.services}`;
+const TITLE = "Mental Health Services & Therapy Programs | Melete Wellness";
+const DESCRIPTION =
+  "Comprehensive mental health services including individual therapy, group counselling, wellness programs, stress management, and specialized care for all ages and life stages.";
 
 export const metadata: Metadata = {
-  title: 'Mental Health Services & Therapy Programs | Melete Wellness',
-  description: 'Comprehensive mental health services including individual therapy, group counselling, wellness programs, stress management, and specialized care for all ages and life stages.',
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   keywords: [
-    'mental health services',
-    'therapy programs',
-    'counselling services',
-    'wellness programs',
-    'stress management',
-    'individual therapy',
-    'group therapy',
-    'mental health treatment',
-    'psychological services'
+    "mental health services",
+    "therapy programs",
+    "counselling services",
+    "wellness programs",
+    "stress management",
+    "individual therapy",
+    "group therapy",
+    "mental health treatment",
+    "psychological services",
   ],
-  authors: [{ name: 'Melete Wellness' }],
-  creator: 'Melete Wellness',
-  alternates: {
-    canonical: 'https://www.meletewellness.com/user/service'
-  },
-  robots: {
-    index: true,
-    follow: true
-  },
+  authors: [{ name: SITE.name }],
+  creator: SITE.name,
+  alternates: { canonical: PAGE_URL },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: 'Mental Health Services & Therapy Programs | Melete Wellness',
-    description: 'Comprehensive mental health services including individual therapy, group counselling, wellness programs, stress management, and specialized care for all ages and life stages.',
-    url: 'https://www.meletewellness.com/user/service',
-    siteName: 'Melete Wellness',
-    type: 'website',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
+    siteName: SITE.name,
+    type: "website",
     images: [
       {
-        url: 'https://www.meletewellness.com/images/logo.png',
+        url: `${SITE.url}/images/logo.png`,
         width: 1200,
         height: 630,
-        alt: 'Comprehensive Mental Health Services and Therapy Programs'
-      }
-    ]
+        alt: "Comprehensive Mental Health Services and Therapy Programs",
+      },
+    ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Mental Health Services & Therapy | Melete',
-    description: 'Comprehensive mental health services, therapy programs, and wellness solutions for all ages.'
+    card: "summary_large_image",
+    title: "Mental Health Services & Therapy | Melete",
+    description:
+      "Comprehensive mental health services, therapy programs, and wellness solutions for all ages.",
   },
-  category: 'Mental Health Services'
+  category: "Mental Health Services",
 };
 
-// Structured Data
+const SERVICE_NAMES = [
+  "Individual Therapy",
+  "Group Counseling",
+  "Stress Management Programs",
+  "Wellness and Mindfulness Programs",
+  "Specialized Age-Specific Care",
+];
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  "name": "Mental Health Services & Therapy Programs",
-  "description": "Comprehensive mental health services and therapy programs for individuals of all ages",
-  "url": "https://www.meletewellness.com/user/service",
-  "mainEntity": {
+  name: "Mental Health Services & Therapy Programs",
+  description:
+    "Comprehensive mental health services and therapy programs for individuals of all ages",
+  url: PAGE_URL,
+  mainEntity: {
     "@type": "MedicalOrganization",
-    "name": "Melete Wellness",
-    "url": "https://www.meletewellness.com",
-    "medicalSpecialty": [
-      "Mental Health Services",
-      "Psychotherapy",
-      "Counseling Services",
-      "Wellness Programs"
-    ],
-    "hasOfferCatalog": {
+    name: SITE.name,
+    url: SITE.url,
+    medicalSpecialty: "Psychiatric",
+    knowsAbout: ["Mental Health Services", "Psychotherapy", "Counseling Services", "Wellness Programs"],
+    hasOfferCatalog: {
       "@type": "OfferCatalog",
-      "name": "Mental Health Service Catalog",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "MedicalService",
-            "name": "Individual Therapy",
-            "serviceType": "Mental Health Treatment"
-          }
+      name: "Mental Health Service Catalog",
+      itemListElement: SERVICE_NAMES.map((name) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name,
+          serviceType: "Mental Health Treatment",
         },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "MedicalService",
-            "name": "Group Counseling",
-            "serviceType": "Mental Health Treatment"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "MedicalService",
-            "name": "Stress Management Programs",
-            "serviceType": "Mental Health Treatment"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "MedicalService",
-            "name": "Wellness and Mindfulness Programs",
-            "serviceType": "Mental Health Treatment"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "MedicalService",
-            "name": "Specialized Age-Specific Care",
-            "serviceType": "Mental Health Treatment"
-          }
-        }
-      ]
-    }
+      })),
+    },
   },
-  "breadcrumb": {
+  breadcrumb: {
     "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.meletewellness.com"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Services",
-        "item": "https://www.meletewellness.com/user/service"
-      }
-    ]
-  }
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+      { "@type": "ListItem", position: 2, name: "Services", item: PAGE_URL },
+    ],
+  },
 };
 
-const MeleteServicesPage: React.FC = () => {
+export default function ServicesPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
-        }}
-      />
-      
-      <div className="min-h-screen font-sans overflow-x-hidden text-gray-900" style={{ backgroundColor: 'bg-gradient-to-t from-[#17705A] via-[#4AB88F] to-white' }}>
-        <main className="pt-0 m-0 l-0 pr-0">
-          <ServiceClient />
-        </main>
-      </div>
-    </>
+    <div >
+      <JsonLd data={structuredData} />
+      <ServicesHero />
+      <VisionMission />
+      <Specialties />
+      <WhatWeOffer />
+    </div>
   );
-};
-
-export default MeleteServicesPage;
+}
