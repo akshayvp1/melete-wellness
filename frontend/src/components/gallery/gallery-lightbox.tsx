@@ -1,32 +1,31 @@
 "use client";
 
-/**
- * GalleryLightbox — full-size preview for a selected gallery moment, with
- * prev/next navigation across every photo in the gallery. Closes on
- * backdrop click, the close button, or Escape; arrow keys navigate.
- */
-
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { Badge } from "@/components/ui/badge";
-import { ArrowRight, X } from "lucide-react";
-import { GalleryImage } from "@/components/gallery/gallery-image";
-import { ALL_GALLERY_ITEMS } from "@/lib/constants";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { ALL_GALLERY_ITEMS } from "@/content/gallery";
+import { GalleryImage } from "./gallery-image";
 
-export function GalleryLightbox({
-  index,
-  onClose,
-  onStep,
-}: {
+interface GalleryLightboxProps {
   index: number | null;
   onClose: () => void;
   onStep: (delta: number) => void;
-}) {
+}
+
+const ARROW_CLASS =
+  "absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20 sm:grid";
+
+/**
+ * Full-size preview with prev/next across every gallery photo. Closes on
+ * backdrop click, the close button or Escape; arrow keys navigate.
+ * framer-motion is kept here for the enter/exit (AnimatePresence) transitions.
+ */
+export function GalleryLightbox({ index, onClose, onStep }: GalleryLightboxProps) {
   const item = index !== null ? ALL_GALLERY_ITEMS[index] : null;
+  const open = item != null;
 
   useEffect(() => {
-    if (item === null) return;
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") onStep(1);
@@ -39,12 +38,15 @@ export function GalleryLightbox({
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
     };
-  }, [item, onClose, onStep]);
+  }, [open, onClose, onStep]);
 
   return (
     <AnimatePresence>
       {item && (
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={item.caption}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -53,24 +55,26 @@ export function GalleryLightbox({
           onClick={onClose}
         >
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               onStep(-1);
             }}
             aria-label="Previous photo"
-            className="absolute left-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20 sm:grid"
+            className={`${ARROW_CLASS} left-3`}
           >
-            <ArrowRight size={18} className="rotate-180" />
+            <ArrowLeft size={18} aria-hidden />
           </button>
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               onStep(1);
             }}
             aria-label="Next photo"
-            className="absolute right-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20 sm:grid"
+            className={`${ARROW_CLASS} right-3`}
           >
-            <ArrowRight size={18} />
+            <ArrowRight size={18} aria-hidden />
           </button>
 
           <motion.div
@@ -80,48 +84,37 @@ export function GalleryLightbox({
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-[#FBF9F5] shadow-2xl"
+            className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-brand-page shadow-2xl"
           >
             <button
+              type="button"
               onClick={onClose}
               aria-label="Close preview"
               className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-[#0A2620]/60 text-white backdrop-blur-sm transition-colors hover:bg-[#0A2620]/80"
             >
-              <X size={18} />
+              <X size={18} aria-hidden />
             </button>
-            <AspectRatio ratio={4 / 3}>
-              <GalleryImage
-                src={item.src}
-                alt={item.caption}
-                className="h-full w-full object-cover"
-              />
-            </AspectRatio>
+            <div className="relative aspect-[4/3]">
+              <GalleryImage src={item.src} alt={item.caption} sizes="(min-width: 768px) 768px, 100vw" />
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-3 p-5">
               <div>
-                <p className="text-base font-medium text-[#12241F]">{item.caption}</p>
-                <p className="mt-0.5 text-xs text-[#12241F]/50">
+                <p className="text-base font-medium text-ink">{item.caption}</p>
+                <p className="mt-0.5 text-xs text-ink/50">
                   {(index ?? 0) + 1} of {ALL_GALLERY_ITEMS.length}
                 </p>
               </div>
-              <Badge className="rounded-full border-none bg-[#0E6B54]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#0A4F3F]">
+              <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-dark">
                 {item.tag}
-              </Badge>
+              </span>
             </div>
-            {/* mobile-only nav, since the floating arrows are hidden below sm */}
+            {/* Mobile-only nav: the floating arrows are hidden below sm. */}
             <div className="flex items-center justify-between gap-3 border-t border-black/5 px-5 py-3 sm:hidden">
-              <button
-                onClick={() => onStep(-1)}
-                className="text-sm font-medium text-[#0A4F3F]"
-                aria-label="Previous photo"
-              >
-                ← Previous
+              <button type="button" onClick={() => onStep(-1)} className="text-sm font-medium text-brand-dark">
+                &larr; Previous
               </button>
-              <button
-                onClick={() => onStep(1)}
-                className="text-sm font-medium text-[#0A4F3F]"
-                aria-label="Next photo"
-              >
-                Next →
+              <button type="button" onClick={() => onStep(1)} className="text-sm font-medium text-brand-dark">
+                Next &rarr;
               </button>
             </div>
           </motion.div>

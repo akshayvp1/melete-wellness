@@ -1,27 +1,22 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { SITE } from "@/config/site";
 
-export const dynamic = 'force-static';
+/** Brand colour (Tailwind `brand` token). */
+const BRAND_COLOR = "#0E6B54";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Melete Wellness - Mental Health Support',
-    short_name: 'Melete',
-    description: '24/7 Mental Health Support Platform',
-    start_url: '/',
-    display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#3b82f6',
+    name: `${SITE.name} - Mental Health Support`,
+    short_name: "Melete",
+    description: SITE.description,
+    start_url: "/",
+    display: "standalone",
+    background_color: "#ffffff",
+    theme_color: BRAND_COLOR,
     icons: [
-      {
-        src: 'https://www.meletewellness.com/images/logo.png',
-        sizes: '192x192',
-        type: 'image/png',
-      },
-      {
-        src: 'https://www.meletewellness.com/images/logo.png',
-        sizes: '512x512',
-        type: 'image/png',
-      },
+      { src: "/favicon.ico", sizes: "any", type: "image/x-icon" },
+      // The current logo is not square; add square 192/512 PNGs for best install results.
+      { src: "/images/logo.png", sizes: "449x356", type: "image/png" },
     ],
   };
 }

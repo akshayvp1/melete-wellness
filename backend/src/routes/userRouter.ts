@@ -1,14 +1,9 @@
 import express from "express";
-import { container } from "tsyringe";
-import UserAuthController from "../controllers/userAuthController";
-import { userAuthenticate } from "../middlewares/adminAuth";
-import UserController from "../controllers/userController";
 
+// User routes go here. Resolve controllers from the tsyringe container when
+// adding routes, e.g.:
+//   const userController = container.resolve(UserController);
+//   user.get("/profile", userAuthenticate, userController.getProfile);
 const user = express.Router();
-
-const userAuthController = container.resolve(UserAuthController);
-const userController = container.resolve(UserController);
-
-
 
 export default user;

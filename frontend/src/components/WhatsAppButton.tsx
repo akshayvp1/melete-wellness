@@ -1,43 +1,29 @@
-"use client";
+import { FaWhatsapp } from "react-icons/fa";
+import { cn } from "@/lib/utils";
 
-import React, { useCallback } from "react";
-
-const CONTACT_CONFIG = {
-  phoneNumber: "+918943175522",
-  defaultMessage: "Hello, I would like to know more about your services.",
-  whatsappIconUrl:
-    "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg",
-} as const;
-
-const LAYOUT_CONFIG = {
-  whatsappIconSize: "w-12 h-12",
-} as const;
+import { whatsappUrl } from "@/config/site";
+const DEFAULT_MESSAGE = "Hello, I would like to know more about your services.";
+const WHATSAPP_URL = whatsappUrl(DEFAULT_MESSAGE);
 
 export interface WhatsAppButtonProps {
   className?: string;
 }
 
-export default function WhatsAppButton({ className = "" }: WhatsAppButtonProps) {
-  const handleClick = useCallback(() => {
-    const encodedMessage = encodeURIComponent(CONTACT_CONFIG.defaultMessage);
-    const whatsappUrl = `https://wa.me/${CONTACT_CONFIG.phoneNumber}?text=${encodedMessage}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-  }, []);
-
+/** Floating "chat on WhatsApp" link, fixed to the bottom-right corner. */
+export default function WhatsAppButton({ className }: WhatsAppButtonProps) {
   return (
-    <button
-      onClick={handleClick}
+    <a
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
       title="Chat with us on WhatsApp"
       aria-label="Contact us via WhatsApp"
-      type="button"
-      className={`fixed bottom-6 right-6 z-50 ${className} cursor-pointer focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 rounded-full`}
+      className={cn(
+        "fixed bottom-6 right-6 z-50 grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2",
+        className
+      )}
     >
-      <img
-        src={CONTACT_CONFIG.whatsappIconUrl}
-        alt="WhatsApp"
-        className={`${LAYOUT_CONFIG.whatsappIconSize} hover:scale-110 transition-transform duration-300 drop-shadow-lg`}
-        loading="lazy"
-      />
-    </button>
+      <FaWhatsapp className="h-7 w-7" aria-hidden />
+    </a>
   );
 }

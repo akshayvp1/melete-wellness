@@ -13,12 +13,9 @@ export const userAuthenticate = async (
   res: Response,
   next: NextFunction
 ): Promise<void> => {
-  console.log("user authentication");
 
   const authHeader = req.headers["authorization"];
-  console.log("Auth Header:", authHeader);
   const token = authHeader?.split(" ")[1];
-  console.log("Token:", token);
 
   if (!token) {
     res.status(401).json({ message: "No token provided" });
@@ -27,7 +24,6 @@ export const userAuthenticate = async (
 
   try {
     const decoded = (await verifyAccessToken(token)) as ITokenPayload;
-    console.log("Decoded role:", decoded.role);
     if (decoded.role !== "user") {
       res.status(403).json({ message: "Access denied: Users only" });
       return;
@@ -89,12 +85,9 @@ export const adminAuthenticate = async (
   res: Response,
   next: NextFunction
 ): Promise<void> => {
-  console.log("authentication");
 
   const authHeader = req.headers["authorization"];
-  console.log("Auth Header:", authHeader);
   const token = authHeader?.split(" ")[1];
-  console.log("Token:", token);
 
   if (!token) {
     res.status(401).json({ message: "No token provided" });
@@ -103,7 +96,6 @@ export const adminAuthenticate = async (
 
   try {
     const decoded = (await verifyAccessToken(token)) as ITokenPayload;
-    console.log("Decoded role:", decoded.role);
     if (decoded.role !== "admin") {
       res.status(403).json({ message: "Access denied: Admins only" });
       return;

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { PAGE_GRADIENT } from "@/lib/constants";
-import { cn } from "@/lib/utils";
-import ContactForm from "@/components/user/contact/ContactForm";
+import { ROUTES, SITE } from "@/config/site";
+import { ContactForm } from "@/features/contact/components/contact-form";
+import { ContactIntro } from "@/features/contact/components/contact-intro";
+
+const PAGE_URL = `${SITE.url}${ROUTES.contact}`;
 
 export const metadata: Metadata = {
-  title: "Contact Us | Melete Mental Health Services",
+  title: { absolute: "Contact Us | Melete Mental Health Services" },
   description:
     "Get in touch with Melete Wellness. Send your question or support request through WhatsApp or email.",
   keywords: [
@@ -13,14 +15,14 @@ export const metadata: Metadata = {
     "Melete customer care",
   ],
   alternates: {
-    canonical: "https://www.meletewellness.com/user/contact",
+    canonical: PAGE_URL,
   },
   openGraph: {
     title: "Contact Us | Melete Wellness",
     description:
       "Send us a message through WhatsApp or email and we will get back to you.",
-    url: "https://www.meletewellness.com/user/contact",
-    siteName: "Melete Wellness",
+    url: PAGE_URL,
+    siteName: SITE.name,
     type: "website",
   },
   twitter: {
@@ -33,8 +35,11 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className={cn(PAGE_GRADIENT, "min-h-screen text-[#12241F]")}>
-      <ContactForm />
-    </main>
+    <div className="min-h-screen">
+      <section className="mx-auto max-w-6xl px-4 pb-16 pt-28 sm:px-6 sm:pb-24 sm:pt-36">
+        <ContactIntro />
+        <ContactForm />
+      </section>
+    </div>
   );
 }

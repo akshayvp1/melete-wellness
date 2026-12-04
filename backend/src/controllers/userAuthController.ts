@@ -4,9 +4,10 @@ import UserAuthService from "../services/UserAuthService";
 
 @injectable()
 class UserAuthController implements IUserAuthController {
-  constructor(@inject("UserAuthService") private userAuthService: UserAuthService) {}
-
-  
+  constructor(
+    @inject("UserAuthService")
+    protected readonly userAuthService: UserAuthService
+  ) {}
 }
 
 export default UserAuthController;
