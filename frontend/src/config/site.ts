@@ -8,6 +8,16 @@ export const SITE = {
     "India's leading network of psychologists: caring, confidential and always within reach.",
 } as const;
 
+/** Public app identifiers (also visible in the store URLs below). */
+export const APP_STORE_ID = "6747531288";
+export const ANDROID_PACKAGE = "com.melete";
+
+/** Custom link the Melete app already handles, e.g. melete://counsellor/217 */
+export const APP_SCHEME = "melete";
+export function appCounsellorLink(id: number): string {
+  return `${APP_SCHEME}://counsellor/${id}`;
+}
+
 export const APP_STORE_URL =
   "https://apps.apple.com/in/app/melete-find-your-psychologist/id6747531288";
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.melete";

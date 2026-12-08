@@ -28,5 +28,7 @@ They are server-only and never sent to the browser.
 |---|---|
 | `COUNSELLOR_API_BASE_URL` | Counsellor API host, e.g. `https://backend.meletewellness.com` |
 | `COUNSELLOR_API_AUTH_KEY` | Counsellor API auth key |
+| `IOS_APP_IDS` | iOS app ID(s) as `TEAMID.bundle.id`, so profile links open the iOS app |
+| `ANDROID_SHA256_CERT_FINGERPRINTS` | Android signing-key SHA-256 fingerprint(s), so profile links open the Android app |
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the folder structure and coding rules.

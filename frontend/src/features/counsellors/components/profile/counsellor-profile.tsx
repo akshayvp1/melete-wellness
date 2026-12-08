@@ -33,7 +33,7 @@ export function CounsellorProfile({ counsellor }: { counsellor: Counsellor }) {
         <BookInApp name={displayName} />
       </div>
 
-      <MobileBookBar />
+      <MobileBookBar counsellorId={counsellor.id} />
     </Container>
   );
 }
