@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { CounsellorProfile } from "@/features/counsellors/components/profile/counsellor-profile";
+import { APP_STORE_ID, ROUTES, appCounsellorLink } from "@/config/site";
 import { getContainer } from "@/server/container";
 
 type Props = { params: Promise<{ id: string }> };
@@ -18,12 +19,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const role = c.categories.map((x) => x.name).join(", ") || "Psychologist";
   const description = `${role} on Melete. ${c.shortBio ?? ""}`.slice(0, 160);
-  const url = `/user/counsellors/${c.id}`;
+  const url = ROUTES.counsellor(c.id);
 
   return {
     title: `${c.name} – ${role}`,
     description,
     alternates: { canonical: url },
+    // Safari on iPhone shows a banner: "Open" if the Melete app is installed, "Get" if not.
+    itunes: { appId: APP_STORE_ID, appArgument: appCounsellorLink(c.id) },
     openGraph: {
       type: "profile",
       title: `${c.name} | Melete Wellness`,

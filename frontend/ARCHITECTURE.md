@@ -70,6 +70,11 @@ page.tsx → getContainer().counsellorService   (ICounsellorService)
 |---|---|---|
 | `COUNSELLOR_API_BASE_URL` | `.env.local` and Vercel | e.g. `https://backend.meletewellness.com` |
 | `COUNSELLOR_API_AUTH_KEY` | `.env.local` and Vercel | The API's `AUTHKEY` (server-only) |
+| `IOS_APP_IDS` | Vercel | iOS app ID(s) `TEAMID.bundle.id` for Universal Links |
+| `ANDROID_SHA256_CERT_FINGERPRINTS` | Vercel | Android signing-key SHA-256 fingerprint(s) for App Links |
+
+App links: `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`
+are built from these (see `src/server/app-links.ts`) and return 404 until they are set.
 
 Copy `.env.example` to `.env.local` to run locally.
 
